@@ -1,0 +1,9 @@
+SELECT COUNT(*) AS totale_filiali_coinvolte
+FROM (
+    SELECT id_filiale_origine AS id_filiale FROM bonifico
+    UNION
+    SELECT id_filiale_destinazione FROM bonifico
+) AS filiali_uniche;
+
+Questa query restituisce il totale delle filiali diverse presenti nel database bonifici
+result = 29
