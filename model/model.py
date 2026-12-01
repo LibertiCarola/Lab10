@@ -16,6 +16,7 @@ class Model:
 
         self.collegamenti = {}
         self.importo_medio = {}
+        self.importo_medio_filtrato = {}
 
     def costruisci_grafo(self, threshold):
         """
@@ -63,7 +64,8 @@ class Model:
         for coll in self.importo_medio:
             #aggiungi a grapho solo nodi con peso >= a soglia
             if self.importo_medio[coll] >= threshold:
-                print(self.importo_medio[coll])
+                self.importo_medio_filtrato[coll] = self.importo_medio[coll]
+                #print(self.importo_medio[coll])
                 nodi = []
 
                 # usiamo codice_filiale invece di id_numerico
@@ -142,7 +144,7 @@ class Model:
         [Filiale di Milano (MI) -> Filiale d Trieste (TS)] -- Importo medio per bonifico: € 400.00
         """
         all_info = []
-        for coppia in self.importo_medio:
+        for coppia in self.importo_medio_filtrato:
             info = []
             for id_fil in coppia:
                 #filiali[filiale.id] = filiale

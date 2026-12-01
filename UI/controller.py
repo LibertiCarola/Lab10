@@ -39,9 +39,11 @@ class Controller:
         self._view.lista_visualizzazione.controls.append(ft.Text(f'Numero di Filiali: {n_filiali}'))
         self._view.lista_visualizzazione.controls.append(ft.Text(f'Numero di Collegamenti: {n_collegamenti}'))
         all_info = self._model.get_all_edges()
+        counter = 0
         for info in all_info:
+            counter += 1
             self._view.lista_visualizzazione.controls.append(ft.Text(
-                f'[{info[0]} ({info[1]}) -> {info[2]} ({info[3]})] -- Importo medio per bonifico: € {info[4]}'))
+                f'{counter}) [{info[0]} ({info[1]}) -> {info[2]} ({info[3]})] -- Importo medio per bonifico: € {info[4]}'))
 
         self._view.update()
 
