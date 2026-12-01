@@ -1,8 +1,7 @@
 from database.dao import DAO
 import networkx as nx
 import matplotlib.pyplot as plt
-
-from model.bonifico import Bonifico
+import flet as ft
 
 
 class Model:
@@ -142,8 +141,18 @@ class Model:
         [nome1 (provincia1) -> nome2 (provincia2)] -- ................................ € importo_medio
         [Filiale di Milano (MI) -> Filiale d Trieste (TS)] -- Importo medio per bonifico: € 400.00
         """
-
-
+        all_info = []
+        for coppia in self.importo_medio:
+            info = []
+            for id_fil in coppia:
+                #filiali[filiale.id] = filiale
+                nome = self.filiali[id_fil].nome
+                provincia = self.filiali[id_fil].provincia
+                info.append(nome)
+                info.append(provincia)
+            info.append(self.importo_medio[coppia])
+            all_info.append(info)
+        return all_info
 
         # data=True fa in modo di restituire anche gli attributi (es. 'peso')
         #return self.G.edges(data=True)
