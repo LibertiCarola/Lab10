@@ -14,3 +14,6 @@ class Banca:
 
     def __repr__(self):
         return f"{self.nome}"
+
+    def __hash__(self):
+        return hash(self.id)
