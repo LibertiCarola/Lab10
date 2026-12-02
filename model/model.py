@@ -35,6 +35,7 @@ class Model:
         # condividono le stesse chiavi filiale.id
         self.collegamenti = {}
         self.importo_medio = {}
+        self.importo_medio_filtrato = {}
 
         # riempiamo diz self.collegamenti[set(id_1, id_2)] = set(imp1, imp2, imp3, ...)
         for key in self.bonifici:
